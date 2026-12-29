@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <GameRefs Condition="'$(GameRefs)'==''">refs/Game</GameRefs>
+    <Managed Condition="'$(Managed)'==''">refs/Managed</Managed>
+    <BepCore Condition="'$(BepCore)'==''">refs/Core</BepCore>
+    <DefineConstants Condition="'$(V)'!=''">$(DefineConstants);EXTENDED</DefineConstants>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="src/*.cs"/>
+    <Reference Include="$(BepCore)/BepInEx.dll;$(BepCore)/0Harmony.dll;$(Managed)/UnityEngine*.dll" Private="false"/>
+    <Reference Include="$(GameRefs)/*.dll" Exclude="$(GameRefs)/Unity*.dll;$(GameRefs)/System*.dll;$(GameRefs)/mscorlib.dll" Private="false"/>
+  </ItemGroup>
+  <ItemGroup Condition="'$(V)'!=''">
+    <Compile Include="src/Optional/*.cs"/>
+    <Compile Exclude="$(V)/Feature/Overlay/StateStrip.cs" Include="$(V)/Cfg/Config.cs;$(V)/Entity/*.cs;$(V)/UI/*.cs;$(V)/Feature/Overlay/*.cs;$(V)/Feature/Precision/*.cs;$(V)/Engine/MouseSimulator.cs;$(V)/Feature/SkinChanger.cs;$(V)/Feature/Combat/Desync.cs;$(V)/Feature/Combat/HardAim.cs;$(V)/Feature/Combat/TraceUtility.cs;$(V)/UI/Menu/CardWidget.cs;$(V)/Feature/Automation/WindSpiritRecall.cs;$(V)/Feature/RecoilStrip.cs;$(V)/Feature/AngleFix.cs;$(V)/Feature/WorldSettings.cs;$(V)/Feature/InstantSniper.cs;$(V)/Feature/CrouchAssist.cs;$(V)/Render/*.cs;$(V)/Utilities/*.cs;$(V)/Extension/*.cs"/>
+  </ItemGroup>
+</Project>
