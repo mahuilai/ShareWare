@@ -58,7 +58,7 @@ public sealed partial class ShareWare {
    collector=null;device=null;
  }
  void SyncModules(){
-   bool active=offline&&Application.isFocused&&!open;
+   bool active=inBattle&&Application.isFocused&&!open;
    if(active&&!modules&&InputCollector.Instance){
      modules=new GameObject("ShareWare.Local");DontDestroyOnLoad(modules);
      modules.SetActive(false);
